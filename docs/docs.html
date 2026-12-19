@@ -9,29 +9,29 @@
     <meta property="og:title" content="STORM - Documentation">
     <meta property="og:description" content="Documentation de l'API STORM : points d'accès, paramètres et exemples.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://storm-api-five.vercel.app/docs">
+    <link rel="canonical" href="https://storm-api-five.vercel.app/docs">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2338bdf8' d='M13 2L4 14h6l-1 8 9-12h-6l1-8z'/%3E%3C/svg%3E" type="image/svg+xml">
 
-    <!-- Connexions anticipées -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Feuilles de style NON bloquantes : elles se chargent sans retarder l'affichage -->
+    <!-- Feuilles de style non bloquantes -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css" media="print" onload="this.media='all'">
 
-    <!-- highlight.js en defer : ne bloque plus l'analyse de la page -->
+    <!-- highlight.js en defer -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
 
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu+Mono:wght@400;700&display=swap">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <style>
             main { opacity: 1 !important; transform: none !important; }
@@ -40,7 +40,6 @@
     </noscript>
 
     <script>
-        // Si le CDN Tailwind est bloqué, on évite l'erreur "tailwind is not defined"
         if (window.tailwind) {
             tailwind.config = {
                 theme: {
@@ -52,7 +51,6 @@
                         colors: {
                             ciel: '#38BDF8',
                             azur: '#3B82F6',
-                            nuit: '#02040D',
                             bord: '#16264a',
                             brume: '#C7D6F5'
                         }
@@ -71,7 +69,6 @@
             --bord: #16264a;
             --brume: #c7d6f5;
         }
-        /* Petites capitales */
         .sc {
             font-variant-caps: all-small-caps;
             font-feature-settings: "smcp", "c2sc";
@@ -114,7 +111,7 @@
             pointer-events: none;
         }
 
-        /* Ouverture : logo en orbite */
+        /* Ouverture : éclair en orbite */
         #loader {
             position: fixed;
             inset: 0;
@@ -125,7 +122,6 @@
             align-items: center;
             z-index: 1000;
             transition: opacity .7s ease-out, visibility .7s;
-            /* Filet de sécurité 100 % CSS : le loader disparaît après 8 s même si le JS plante */
             animation: forcerMasquage .3s 8s forwards;
         }
         #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -156,7 +152,6 @@
             filter: drop-shadow(0 0 8px rgba(56,189,248,.85));
             animation: eclat 1.6s ease-in-out infinite;
         }
-        @keyframes eclat { 0%, 100% { opacity: 1; } 45% { opacity: .55; } 50% { opacity: 1; } 55% { opacity: .65; } }
         .logo-wrap::before, .logo-wrap::after {
             content: '';
             position: absolute;
@@ -182,6 +177,7 @@
         }
         @keyframes orbite { to { transform: rotate(360deg); } }
         @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes eclat { 0%, 100% { opacity: 1; } 45% { opacity: .55; } 50% { opacity: 1; } 55% { opacity: .65; } }
 
         .loading-text {
             margin-top: 34px;
@@ -202,13 +198,13 @@
         }
 
         .notification-item { transition: opacity .3s ease; }
-        .notification-item.read { opacity: .6; }
+        .notification-item:hover { opacity: .8; }
         .bg-gradient-ciel { background: linear-gradient(90deg, #7dd3fc, #3b82f6 55%, #818cf8); }
 
         .carte {
             background: linear-gradient(180deg, rgba(10,22,52,.55), rgba(2,4,13,.75));
             border: 1px solid rgba(70,110,200,.28);
-            border-radius: 1.75rem;
+            border-radius: 1.5rem;
             -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             box-shadow: 0 10px 40px rgba(0,0,0,.5);
@@ -221,7 +217,7 @@
         .bloc-code {
             background: #02040d;
             border: 1px solid rgba(70,110,200,.28);
-            border-radius: 1.1rem;
+            border-radius: 1rem;
             overflow: hidden;
         }
         .bloc-code > .entete {
@@ -229,12 +225,16 @@
             border-bottom: 1px solid rgba(70,110,200,.28);
             background: rgba(20,40,90,.25);
         }
+        .sous-carte {
+            background: rgba(2,4,13,.6);
+            border: 1px solid rgba(70,110,200,.28);
+            border-radius: 1rem;
+        }
 
         main {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity .8s ease-out, transform .8s ease-out;
-            /* Filet de sécurité 100 % CSS : le contenu s'affiche après 8 s même si le JS plante */
             animation: forcerAffichage .3s 8s forwards;
         }
         main.loaded { opacity: 1; transform: translateY(0); }
@@ -246,13 +246,12 @@
             height: 2px;
             border-radius: 2px;
             background: linear-gradient(90deg, #38bdf8, #6366f1);
-            transition: all .2s cubic-bezier(.4, 0, .2, 1);
+            transition: left .2s cubic-bezier(.4, 0, .2, 1), width .2s cubic-bezier(.4, 0, .2, 1);
         }
         pre code.hljs { background: transparent !important; padding: 0 !important; }
 
         a:focus-visible, button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
 
-        /* Mouvement réduit : on coupe les animations décoratives, mais PAS les filets de sécurité */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .logo-wrap::before, .logo-wrap::after, .logo-wrap .eclair, .logo-wrap .eclair svg, .orb-dot,
@@ -262,7 +261,8 @@
     </style>
 </head>
 <body class="text-brume antialiased font-sans min-h-screen">
-    <!-- Ouverture : éclair animé en orbite, 100 % CSS/SVG, aucune image -->
+
+    <!-- Ouverture -->
     <div id="loader" role="status" aria-live="polite">
         <div class="logo-wrap">
             <div class="eclair" aria-hidden="true">
@@ -282,9 +282,621 @@
     </div>
 
     <!-- Menu latéral -->
-    <div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-[#02040d]/95 backdrop-blur z-[60] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto shadow-2xl border-r border-bord rounded-r-3xl">
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-[#02040d]/95 backdrop-blur z-[60] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto shadow-2xl border-r border-bord rounded-r-3xl">
         <div class="py-4 px-4 flex justify-between items-center border-b border-bord">
             <div class="flex items-center gap-3">
-                <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-                <!-- ===== SUPPRIME la balise <img src="data:image/jpeg;base64,..."> du logo de la sidebar (la ligne qui suit),
-                     puis garde tout le reste de ton fichier à partir de la ligne d'après ===== -->
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+                <h2 class="text-lg font-semibold text-white sc">Catégories</h2>
+            </div>
+            <button type="button" id="closeSidebarBtn" class="text-gray-400 hover:text-white lg:hidden" aria-label="Fermer le menu">
+                <i class="fas fa-times text-xl" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav id="sidebarContent" class="pt-4 px-4 space-y-2" aria-label="Catégories d'API"></nav>
+    </aside>
+
+    <!-- Fond du menu -->
+    <div id="overlay" class="fixed inset-0 bg-black/60 hidden lg:hidden z-[50]"></div>
+
+    <!-- Notifications -->
+    <div id="notificationPanel" class="hidden fixed top-14 right-2 carte p-4 z-[60] w-80 max-w-[calc(100vw-1rem)] max-h-96 overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-base font-semibold text-white sc">Notifications</h2>
+            <button type="button" id="clearNotifications" class="text-ciel text-sm font-medium hover:text-white transition-colors">Tout marquer comme lu</button>
+        </div>
+        <div id="notifContent" class="space-y-1"></div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-[#02040d]/80 backdrop-blur border-b border-bord py-4 shadow-md">
+        <div class="max-w-2xl mx-auto lg:ml-[calc(50%-16rem)] lg:max-w-3xl lg:mr-auto flex items-center px-4 lg:px-0 relative">
+            <button type="button" id="openSidebarBtn" class="pl-2 transition-all hover:scale-110 lg:hidden" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars text-white text-xl" aria-hidden="true"></i>
+            </button>
+            <h1 class="text-xl font-bold text-white sc absolute left-1/2 -translate-x-1/2 lg:relative lg:left-auto lg:translate-x-0 lg:ml-0">Tableau de bord</h1>
+            <div class="flex-grow"></div>
+            <button type="button" id="notifBtn" class="relative transition-all hover:scale-110 pr-2" aria-label="Notifications">
+                <i class="fas fa-bell text-white text-xl" aria-hidden="true"></i>
+                <span id="notifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1 hidden"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto lg:ml-[calc(50%-16rem)] lg:max-w-3xl lg:mr-auto px-6 py-8 lg:px-8">
+        <div class="text-center mb-8">
+            <img id="headerImage" hidden alt="Bannière" class="mx-auto rounded-[2rem] mb-6 w-[80%] md:w-[40%] border border-ciel/30 shadow-[0_0_60px_rgba(56,189,248,.25)]">
+            <h2 id="apiTitle" class="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-ciel sc">STORM</h2>
+            <p id="apiDescription" class="text-base text-brume mb-6"></p>
+            <div id="statusPill" hidden class="inline-flex items-center bg-green-900/40 text-green-400 border border-green-500/20 px-4 py-2 rounded-full text-sm font-medium mx-auto">
+                <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                <span id="apiStatus"></span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="carte p-6">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-medium bg-clip-text text-transparent bg-gradient-ciel sc">Total des API</h3>
+                    <i class="fa-regular fa-clipboard text-ciel text-xl" aria-hidden="true"></i>
+                </div>
+                <div class="flex items-baseline">
+                    <span id="totalEndpoints" class="text-2xl font-bold text-white">-</span>
+                    <span class="text-sm text-gray-400 ml-1">points d'accès</span>
+                </div>
+            </div>
+            <div class="carte p-6">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-lg font-medium bg-clip-text text-transparent bg-gradient-ciel sc">Catégories</h3>
+                    <i class="fa-solid fa-layer-group text-green-400 text-xl" aria-hidden="true"></i>
+                </div>
+                <div class="flex items-baseline">
+                    <span id="totalCategories" class="text-2xl font-bold text-white">-</span>
+                    <span class="text-sm text-gray-400 ml-1">groupes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="carte p-6 mb-6">
+            <p class="text-sm text-brume mb-3">
+                Notre API propose des points d'accès publics qui renvoient du JSON. Aucune authentification n'est requise.
+            </p>
+            <div class="sous-carte p-4">
+                <p class="text-xs text-gray-400 uppercase tracking-wide">URL de base</p>
+                <code id="baseUrl" class="text-sm text-white font-mono break-all">https://storm-api-five.vercel.app</code>
+            </div>
+        </div>
+
+        <div id="exampleEndpoint" class="carte p-6 mb-6">
+            <h3 class="text-lg font-medium bg-clip-text text-transparent bg-gradient-ciel mb-2 sc">Exemple de point d'accès</h3>
+            <p class="text-sm text-gray-400 mb-4">
+                Exemple du format de requête, des paramètres et des réponses.
+            </p>
+            <div id="exampleContent"></div>
+        </div>
+
+        <div class="carte p-6 mb-6">
+            <h3 class="text-lg font-medium bg-clip-text text-transparent bg-gradient-ciel mb-3 sc">Format des réponses</h3>
+            <p class="text-sm text-gray-400 mb-3">
+                Toutes les réponses contiennent les champs operator, timestamp et responseTime.
+            </p>
+            <div class="bloc-code text-white font-mono text-xs mb-3">
+                <div class="entete">
+                    <span class="text-xs text-gray-400">Sortie</span>
+                </div>
+                <div class="p-4">
+                    <pre class="text-white text-xs m-0 whitespace-pre-wrap"><code class="language-json" id="responseFormatCode">{
+  "operator": "STORM",
+  "timestamp": "2026-01-01T00:00:00.000Z",
+  "responseTime": "4ms",
+  ...
+}</code></pre>
+                </div>
+            </div>
+            <p class="text-xs text-gray-400">
+                Les champs supplémentaires dépendent du point d'accès.
+            </p>
+        </div>
+
+        <div class="carte p-6 mb-6">
+            <h3 class="text-lg font-medium bg-clip-text text-transparent bg-gradient-ciel mb-3 sc">Codes d'erreur</h3>
+            <p class="text-sm text-gray-400 mb-4">
+                Codes HTTP courants que tu peux rencontrer :
+            </p>
+            <div class="space-y-3">
+                <div class="sous-carte p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="font-mono text-sm text-green-400 font-medium">200</span>
+                        <div>
+                            <p class="text-sm text-white font-medium mb-1">Succès</p>
+                            <p class="text-xs text-gray-400">Requête traitée avec succès.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sous-carte p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="font-mono text-sm text-yellow-400 font-medium">400</span>
+                        <div>
+                            <p class="text-sm text-white font-medium mb-1">Requête invalide</p>
+                            <p class="text-xs text-gray-400">Paramètres invalides ou champs obligatoires manquants.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sous-carte p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="font-mono text-sm text-orange-400 font-medium">404</span>
+                        <div>
+                            <p class="text-sm text-white font-medium mb-1">Introuvable</p>
+                            <p class="text-xs text-gray-400">Ce point d'accès n'existe pas. Vérifie l'URL et la méthode.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sous-carte p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="font-mono text-sm text-red-400 font-medium">429</span>
+                        <div>
+                            <p class="text-sm text-white font-medium mb-1">Trop de requêtes</p>
+                            <p class="text-xs text-gray-400">Limite de requêtes dépassée. Patiente avant de réessayer.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sous-carte p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="font-mono text-sm text-red-400 font-medium">503</span>
+                        <div>
+                            <p class="text-sm text-white font-medium mb-1">Service indisponible</p>
+                            <p class="text-xs text-gray-400">Temporairement indisponible. Réessaie plus tard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#02040d]/80 backdrop-blur border-t border-bord py-6 relative z-10 w-full rounded-t-[2rem]">
+        <div class="max-w-2xl mx-auto lg:ml-[calc(50%-16rem)] lg:max-w-3xl lg:mr-auto px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="font-semibold text-white mb-3 sc text-lg">À propos</h3>
+                    <p class="text-sm text-brume leading-relaxed">
+                        Cette interface interactive te permet d'explorer et de tester en temps réel toute notre collection de points d'accès API.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-3 sc text-lg">Nous suivre</h3>
+                    <div class="flex gap-3">
+                        <a id="telegramLink" hidden target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-10 h-10 items-center justify-center rounded-2xl bg-azur/15 border border-ciel/25 hover:bg-azur/40 text-ciel hover:text-white transition-all">
+                            <i class="fab fa-telegram-plane text-lg" aria-hidden="true"></i>
+                        </a>
+                        <a id="messengerLink" hidden target="_blank" rel="noopener noreferrer" aria-label="Messenger" class="w-10 h-10 items-center justify-center rounded-2xl bg-azur/15 border border-ciel/25 hover:bg-azur/40 text-ciel hover:text-white transition-all">
+                            <i class="fab fa-facebook-messenger text-lg" aria-hidden="true"></i>
+                        </a>
+                        <a id="githubLink" hidden target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 items-center justify-center rounded-2xl bg-azur/15 border border-ciel/25 hover:bg-azur/40 text-ciel hover:text-white transition-all">
+                            <i class="fab fa-github text-lg" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-bord text-left">
+                <p class="text-sm text-gray-400" id="footerCopyright">© STORM. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const NOM = 'STORM';
+            const $ = (id) => document.getElementById(id);
+
+            const sidebar = $('sidebar');
+            const overlay = $('overlay');
+            const sidebarContent = $('sidebarContent');
+            const notificationPanel = $('notificationPanel');
+            const notifContent = $('notifContent');
+            const notifBadge = $('notifBadge');
+
+            let notifs = [];
+
+            /* ---------- Utilitaires ---------- */
+
+            // Échappe le texte venant de l'API avant de l'insérer dans le HTML
+            const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+
+            async function getJSON(url, delai = 6000) {
+                const ctrl = new AbortController();
+                const minuteur = setTimeout(() => ctrl.abort(), delai);
+                try {
+                    const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+                    if (!res.ok) throw new Error(`${url} : ${res.status}`);
+                    return await res.json();
+                } finally {
+                    clearTimeout(minuteur);
+                }
+            }
+
+            function lireLus() {
+                try {
+                    const v = JSON.parse(localStorage.getItem('readNotifications') || '[]');
+                    return Array.isArray(v) ? v : [];
+                } catch (e) { return []; }
+            }
+            let lus = lireLus();
+            function sauverLus() {
+                try { localStorage.setItem('readNotifications', JSON.stringify(lus)); } catch (e) { /* stockage indisponible */ }
+            }
+            const estLu = (id) => lus.some((l) => String(l) === String(id));
+
+            function tempsRelatif(ts) {
+                const t = new Date(ts).getTime();
+                if (Number.isNaN(t)) return '';
+                const diff = Date.now() - t;
+                if (diff < 60000) return "À l'instant";
+                if (diff < 3600000) return `il y a ${Math.floor(diff / 60000)} min`;
+                if (diff < 86400000) return `il y a ${Math.floor(diff / 3600000)} h`;
+                if (diff < 604800000) return `il y a ${Math.floor(diff / 86400000)} j`;
+                return new Date(t).toLocaleDateString('fr-FR');
+            }
+
+            function surligner() {
+                if (!window.hljs) return;
+                document.querySelectorAll('pre code:not([data-highlighted])').forEach((bloc) => {
+                    try { hljs.highlightElement(bloc); } catch (e) { /* langue inconnue : on laisse le texte brut */ }
+                });
+            }
+
+            /* ---------- Menu latéral ---------- */
+
+            function ouvrirSidebar() {
+                if (window.matchMedia('(min-width: 1024px)').matches) return;
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+            function fermerSidebar() {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            $('openSidebarBtn').addEventListener('click', () => {
+                sidebar.classList.contains('-translate-x-full') ? ouvrirSidebar() : fermerSidebar();
+            });
+            $('closeSidebarBtn').addEventListener('click', fermerSidebar);
+            overlay.addEventListener('click', fermerSidebar);
+            window.addEventListener('resize', () => {
+                if (window.matchMedia('(min-width: 1024px)').matches) fermerSidebar();
+            });
+
+            /* ---------- Notifications ---------- */
+
+            $('notifBtn').addEventListener('click', () => notificationPanel.classList.toggle('hidden'));
+
+            function majNotifs() {
+                const nonLues = notifs.filter((n) => !estLu(n.id));
+                if (nonLues.length > 0) {
+                    notifContent.innerHTML = nonLues.map((n) => `
+                        <button type="button" data-id="${esc(n.id)}" class="notification-item block w-full text-left py-3 border-b border-bord last:border-0">
+                            <span class="block text-sm font-semibold text-white mb-1">${esc(n.title)}</span>
+                            <span class="block text-xs text-brume mb-1">${esc(n.message)}</span>
+                            <span class="block text-xs text-gray-400">${esc(tempsRelatif(n.createdAt))}</span>
+                        </button>
+                    `).join('');
+                    notifBadge.textContent = nonLues.length;
+                    notifBadge.classList.remove('hidden');
+                } else {
+                    notifContent.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">Aucune notification.</p>';
+                    notifBadge.classList.add('hidden');
+                }
+            }
+
+            notifContent.addEventListener('click', (e) => {
+                const el = e.target.closest('[data-id]');
+                if (!el) return;
+                const n = notifs.find((x) => String(x.id) === el.dataset.id);
+                if (n && !estLu(n.id)) {
+                    lus.push(n.id);
+                    sauverLus();
+                    majNotifs();
+                }
+            });
+
+            $('clearNotifications').addEventListener('click', () => {
+                const nouveaux = notifs.map((n) => n.id).filter((id) => !estLu(id));
+                if (nouveaux.length > 0) {
+                    lus = [...lus, ...nouveaux];
+                    sauverLus();
+                    majNotifs();
+                }
+            });
+
+            // Clic en dehors : on ferme le menu et le panneau.
+            // composedPath() reste valable même si l'élément cliqué vient d'être retiré du DOM.
+            document.addEventListener('click', (e) => {
+                const dedans = e.composedPath().some((el) =>
+                    el instanceof Element && (el.tagName === 'HEADER' || el.id === 'sidebar' || el.id === 'notificationPanel'));
+                if (!dedans) {
+                    fermerSidebar();
+                    notificationPanel.classList.add('hidden');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    fermerSidebar();
+                    notificationPanel.classList.add('hidden');
+                }
+            });
+
+            /* ---------- Réglages ---------- */
+
+            function afficherLien(id, url) {
+                const a = $(id);
+                if (!a || !url) return;
+                a.href = url;
+                a.hidden = false;
+                a.classList.add('flex');
+            }
+
+            async function chargerReglages() {
+                const s = await getJSON('/set');
+                const desc = s.description || "Documentation de l'API STORM : points d'accès, paramètres et exemples.";
+
+                document.title = `${NOM} - Documentation`;
+                document.querySelector('meta[name="description"]').content = desc;
+                document.querySelector('meta[property="og:description"]').content = desc;
+                if (s.icon) document.querySelector('link[rel="icon"]').href = s.icon;
+
+                $('apiTitle').textContent = NOM;
+                $('apiDescription').textContent = desc;
+                $('footerCopyright').textContent = `© ${new Date().getFullYear()} ${NOM}. Tous droits réservés.`;
+
+                afficherLien('telegramLink', s.telegram);
+                afficherLien('messengerLink', s.messenger);
+                afficherLien('githubLink', s.github);
+
+                const banniere = s.header?.imageSrc?.[0];
+                if (banniere) {
+                    const img = $('headerImage');
+                    img.onerror = () => { img.hidden = true; };
+                    img.src = banniere;
+                    img.hidden = false;
+                }
+                if (s.header?.status) {
+                    $('apiStatus').textContent = s.header.status;
+                    $('statusPill').hidden = false;
+                }
+
+                // Exemple de réponse avec le vrai opérateur et l'heure actuelle
+                $('responseFormatCode').textContent =
+                    '{\n' +
+                    `  "operator": ${JSON.stringify(s.operator || NOM)},\n` +
+                    `  "timestamp": "${new Date().toISOString()}",\n` +
+                    '  "responseTime": "4ms",\n' +
+                    '  ...\n' +
+                    '}';
+
+                notifs = Array.isArray(s.notification) ? s.notification : [];
+                majNotifs();
+            }
+
+            /* ---------- Points d'accès ---------- */
+
+            function rendreSidebar(endpoints) {
+                const actifDash = location.pathname === '/docs';
+                let html = `
+                    <a href="/docs" class="flex items-center px-3 py-2 text-white hover:bg-azur/15 rounded-xl transition-all ${actifDash ? 'bg-azur/15 border-l-4 border-ciel' : ''}">
+                        <i class="fa-solid fa-table-cells-large mr-3 text-ciel" aria-hidden="true"></i>
+                        Tableau de bord
+                    </a>
+                    <div class="border-t border-bord my-3 -mx-4"></div>
+                    <p class="text-gray-400 text-sm mb-2 font-medium">Catégories disponibles</p>
+                `;
+                for (const cat of endpoints) {
+                    const nom = String(cat.name || '');
+                    const cap = nom.charAt(0).toUpperCase() + nom.slice(1);
+                    const slug = encodeURIComponent(nom.toLowerCase().replace(/\s+/g, '-'));
+                    const actif = location.pathname === `/category/${slug}`;
+                    const nb = Array.isArray(cat.items) ? cat.items.length : 0;
+                    html += `
+                        <a href="/category/${slug}" class="flex items-center justify-between px-3 py-2 text-white hover:bg-azur/15 rounded-xl transition-all ${actif ? 'bg-azur/15 border-l-4 border-ciel' : ''}">
+                            <span class="flex items-center">
+                                <i class="fas fa-folder mr-3 text-ciel" aria-hidden="true"></i>
+                                ${esc(cap)} (${nb})
+                            </span>
+                            <i class="fas fa-chevron-right text-xs text-gray-400" aria-hidden="true"></i>
+                        </a>
+                    `;
+                }
+                sidebarContent.innerHTML = html;
+            }
+
+            function rendreExemple(endpoints) {
+                const zone = $('exampleContent');
+                const items = endpoints.flatMap((c) => (Array.isArray(c.items) ? c.items : []));
+                if (items.length === 0) {
+                    zone.innerHTML = '<p class="text-sm text-gray-400">Aucun point d\'accès disponible pour le moment.</p>';
+                    return;
+                }
+                const item = items[Math.floor(Math.random() * items.length)];
+
+                const alias = String(item.name || '').replace(/-/g, ' ').split(' ')
+                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                const base = String(item.path || '').split('?')[0];
+                const methodes = Array.isArray(item.methods) && item.methods.length ? item.methods : ['GET'];
+                const methodeStr = methodes.join('/');
+                const principale = methodes.includes('POST') ? 'POST' : 'GET';
+                const params = Array.isArray(item.params) ? item.params : [];
+
+                const exemple = {};
+                params.forEach((p) => { if (p.example !== undefined && p.example !== '') exemple[p.name] = p.example; });
+                const aExemple = Object.keys(exemple).length > 0;
+
+                // GET : les paramètres vont dans l'URL (un GET ne peut pas avoir de corps)
+                // POST : les paramètres vont dans un corps JSON
+                const queryStr = (principale === 'GET' && aExemple) ? '?' + new URLSearchParams(exemple).toString() : '';
+                const url = location.origin + base + queryStr;
+                const avecCorps = principale === 'POST' && aExemple;
+
+                let curl = principale === 'GET' ? `curl "${url}"` : `curl -X ${principale} "${url}"`;
+                if (avecCorps) {
+                    curl += ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(exemple)}'`;
+                }
+
+                let js = '';
+                if (avecCorps) {
+                    js += `const body = ${JSON.stringify(exemple, null, 2)};\n\n`;
+                    js += `fetch('${url}', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify(body)\n})`;
+                } else if (principale === 'POST') {
+                    js += `fetch('${url}', { method: 'POST' })`;
+                } else {
+                    js += `fetch('${url}')`;
+                }
+                js += "\n  .then(response => response.json())\n  .then(data => console.log('Succès :', data))\n  .catch(error => console.error('Erreur :', error));";
+
+                const paramsHtml = params.map((p) => `
+                    <div class="text-sm space-y-1">
+                        <span class="font-mono font-medium text-gray-200 block">${esc(p.name)}</span>
+                        <span class="text-gray-400 text-xs block">Type : string</span>
+                        <p class="text-gray-400 text-xs break-words">${esc(p.desc)}</p>
+                        ${p.example ? `<span class="text-gray-400 text-xs block">Exemple :</span><code class="bg-[#02040d] px-1 py-0.5 rounded break-all max-w-full text-xs text-gray-300">${esc(p.example)}</code>` : ''}
+                    </div>
+                `).join('');
+
+                const bloc = (id, titre, langue, code, note, cache) => `
+                    <div id="${id}" class="endpoint-content ${cache ? 'hidden ' : ''}mb-3 text-xs">
+                        <div class="bloc-code text-white font-mono text-xs">
+                            <div class="entete"><span class="text-xs text-gray-400">${titre}</span></div>
+                            <div class="p-4">
+                                <pre class="text-white text-xs m-0 overflow-x-auto"><code class="language-${langue}">${esc(code)}</code></pre>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">${note}</p>
+                    </div>
+                `;
+
+                zone.innerHTML = `
+                    <div class="mb-4">
+                        <h4 class="text-base font-medium text-white mb-2">${esc(alias)}</h4>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="inline-block px-3 py-1 bg-gradient-ciel text-[#02040d] text-xs font-mono font-bold rounded-md">${esc(methodeStr)}</span>
+                            <code class="text-xs text-gray-300 sous-carte px-2 py-1 break-all">${esc(base)}</code>
+                        </div>
+                    </div>
+                    <div class="mb-4" data-onglets>
+                        <h5 class="text-sm font-medium text-white mb-2">Exemples de requête</h5>
+                        <p class="text-xs text-gray-400 mb-3">
+                            Choisis la méthode adaptée à ton environnement. Ce point d'accès accepte ${esc(methodeStr)}.
+                        </p>
+                        <div class="relative border-b border-bord mb-3">
+                            <div class="flex relative">
+                                <button type="button" class="endpoint-tab px-4 py-2 text-sm font-medium text-white transition-colors" data-tab="curl-example">cURL</button>
+                                <button type="button" class="endpoint-tab px-4 py-2 text-sm font-medium text-gray-400 hover:text-gray-200 transition-colors" data-tab="js-example">JavaScript</button>
+                                <div class="tab-indicator" id="doc-tab-indicator" style="left: 0px; width: 64px;"></div>
+                            </div>
+                        </div>
+                        ${bloc('curl-example', 'Shell', 'bash', curl, 'Commande à lancer dans un terminal. Remplace les valeurs des paramètres par tes données.', false)}
+                        ${bloc('js-example', 'JavaScript', 'javascript', js, "JavaScript avec l'API Fetch.", true)}
+                    </div>
+                    ${params.length ? `
+                        <div class="mb-4">
+                            <h5 class="text-sm font-medium text-white mb-2">Paramètres</h5>
+                            <p class="text-xs text-gray-400 mb-3">Paramètres de la requête.</p>
+                            <div class="sous-carte p-4 space-y-4 overflow-hidden">${paramsHtml}</div>
+                        </div>` : ''}
+                `;
+
+                placerIndicateur(zone.querySelector('.endpoint-tab'));
+            }
+
+            /* ---------- Onglets ---------- */
+
+            function placerIndicateur(tab) {
+                const ind = $('doc-tab-indicator');
+                if (!ind || !tab) return;
+                ind.style.left = tab.offsetLeft + 'px';
+                ind.style.width = tab.offsetWidth + 'px';
+            }
+
+            $('exampleContent').addEventListener('click', (e) => {
+                const tab = e.target.closest('.endpoint-tab');
+                if (!tab) return;
+                const zone = tab.closest('[data-onglets]');
+                zone.querySelectorAll('.endpoint-tab').forEach((t) => {
+                    t.classList.remove('text-white');
+                    t.classList.add('text-gray-400');
+                });
+                tab.classList.remove('text-gray-400');
+                tab.classList.add('text-white');
+                zone.querySelectorAll('.endpoint-content').forEach((c) => c.classList.add('hidden'));
+                const cible = document.getElementById(tab.dataset.tab);
+                if (cible) cible.classList.remove('hidden');
+                placerIndicateur(tab);
+            });
+
+            const replacerIndicateur = () => placerIndicateur(document.querySelector('.endpoint-tab.text-white'));
+            window.addEventListener('resize', replacerIndicateur);
+
+            async function chargerEndpoints() {
+                const data = await getJSON('/endpoints');
+                const endpoints = Array.isArray(data.endpoints) ? data.endpoints : [];
+                $('totalEndpoints').textContent = data.count ?? 0;
+                $('totalCategories').textContent = endpoints.length;
+                rendreSidebar(endpoints);
+                rendreExemple(endpoints);
+            }
+
+            /* ---------- Démarrage ---------- */
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                const loader = $('loader');
+                const main = document.querySelector('main');
+                const debut = Date.now();
+
+                $('baseUrl').textContent = location.origin;
+
+                // Filet de sécurité : la page s'affiche quoi qu'il arrive
+                const securite = setTimeout(afficher, 6000);
+                function afficher() {
+                    clearTimeout(securite);
+                    loader.classList.add('hidden');
+                    main.classList.add('loaded');
+                }
+
+                // Les deux chargements sont indépendants : l'un peut échouer sans bloquer l'autre
+                const resultats = await Promise.allSettled([chargerReglages(), chargerEndpoints()]);
+                resultats.forEach((r) => { if (r.status === 'rejected') console.error(r.reason); });
+
+                if (resultats[1].status === 'rejected') {
+                    $('totalEndpoints').textContent = '0';
+                    $('totalCategories').textContent = '0';
+                    $('exampleContent').innerHTML = '<p class="text-sm text-gray-400">Impossible de charger les points d\'accès pour le moment.</p>';
+                }
+                if (resultats[0].status === 'rejected') {
+                    majNotifs();
+                }
+
+                surligner();
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(replacerIndicateur);
+
+                // Notifications : interrogation toutes les 15 s, uniquement si l'onglet est visible
+                setInterval(async () => {
+                    if (document.hidden) return;
+                    try {
+                        const d = await getJSON('/notifications');
+                        notifs = Array.isArray(d.notifications) ? d.notifications : [];
+                        majNotifs();
+                    } catch (err) {
+                        console.warn('Notifications indisponibles :', err.message);
+                    }
+                }, 15000);
+                // Rafraîchit les heures relatives chaque minute
+                setInterval(majNotifs, 60000);
+
+                // L'éclair reste visible au moins 1 s
+                setTimeout(afficher, Math.max(0, 1000 - (Date.now() - debut)));
+            });
+        })();
+    </script>
+</body>
+</html>
