@@ -1,56 +1,104 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
-  <!-- Background with gradient -->
   <defs>
-    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#121218" />
-      <stop offset="100%" stop-color="#1E1E26" />
+    <radialGradient id="fondCiel" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#0d2457" />
+      <stop offset="55%" stop-color="#050d26" />
+      <stop offset="100%" stop-color="#02040d" />
+    </radialGradient>
+    <linearGradient id="accentCiel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="55%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#818cf8" />
     </linearGradient>
-    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366F1" />
-      <stop offset="50%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#EC4899" />
+    <linearGradient id="nuage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#0b1a40" />
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="lueur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="flou" />
+      <feComposite in="SourceGraphic" in2="flou" operator="over" />
     </filter>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <rect width="20" height="20" fill="none"/>
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    <filter id="lueurFine" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="flou" />
+      <feMerge><feMergeNode in="flou" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <pattern id="grille" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="none" />
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(120,170,255,0.045)" stroke-width="1" />
     </pattern>
   </defs>
 
-  <!-- Main background -->
-  <rect width="100%" height="100%" fill="url(#bgGradient)" />
+  <style>
+    .sc { font-family: Inter, system-ui, sans-serif; font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+    .etoile { animation: scintille 3s ease-in-out infinite; }
+    .e2 { animation-delay: .7s; } .e3 { animation-delay: 1.4s; } .e4 { animation-delay: 2.1s; }
+    @keyframes scintille { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    .anneau { transform-origin: 400px 300px; animation: tourne 40s linear infinite; }
+    @keyframes tourne { to { transform: rotate(360deg); } }
+    .eclair { animation: eclat 4s ease-in-out infinite; }
+    @keyframes eclat { 0%,86%,100% { opacity: .55; } 88% { opacity: 1; } 91% { opacity: .35; } 94% { opacity: 1; } }
+    .flotte { animation: flotte 4s ease-in-out infinite; }
+    @keyframes flotte { 0%,100% { transform: translate(400px, 245px); } 50% { transform: translate(400px, 237px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
 
-  <!-- Grid pattern overlay -->
-  <rect width="100%" height="100%" fill="url(#grid)" />
+  <!-- Ciel -->
+  <rect width="100%" height="100%" fill="url(#fondCiel)" />
+  <rect width="100%" height="100%" fill="url(#grille)" />
 
-  <!-- Decorative elements -->
-  <circle cx="400" cy="300" r="150" fill="none" stroke="url(#accentGradient)" stroke-width="2" stroke-dasharray="5,5" opacity="0.2" />
-  <circle cx="400" cy="300" r="100" fill="none" stroke="url(#accentGradient)" stroke-width="2" opacity="0.3" />
-
-  <!-- Placeholder icon -->
-  <g transform="translate(400, 250)" filter="url(#glow)">
-    <rect x="-60" y="-60" width="120" height="120" rx="10" fill="none" stroke="url(#accentGradient)" stroke-width="2" />
-    <path d="M-40 20 L-10 -10 L10 10 L40 -30" stroke="url(#accentGradient)" stroke-width="3" fill="none" stroke-linecap="round" />
-    <circle cx="20" cy="-20" r="10" fill="url(#accentGradient)" />
+  <!-- Étoiles -->
+  <g fill="#ffffff">
+    <circle class="etoile" cx="70" cy="90" r="1.6" />
+    <circle class="etoile e2" cx="170" cy="460" r="1.2" />
+    <circle class="etoile e3" cx="250" cy="60" r="1.4" />
+    <circle class="etoile e4" cx="330" cy="540" r="1.1" />
+    <circle class="etoile" cx="560" cy="70" r="1.5" />
+    <circle class="etoile e3" cx="640" cy="500" r="1.3" />
+    <circle class="etoile e2" cx="730" cy="170" r="1.7" />
+    <circle class="etoile e4" cx="705" cy="330" r="1.1" />
+    <circle class="etoile" cx="95" cy="320" r="1.2" />
+    <circle class="etoile e2" cx="480" cy="560" r="1.2" />
   </g>
 
-  <!-- Text -->
-  <text x="400" y="350" font-family="Inter, sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="500">Placeholder Image</text>
-  <text x="400" y="375" font-family="Inter, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
-    <tspan x="400" dy="0">Dimensions: </tspan>
-    <tspan id="dimensions" x="400" dy="20">800 × 600</tspan>
-  </text>
+  <!-- Anneaux -->
+  <circle class="anneau" cx="400" cy="300" r="170" fill="none" stroke="url(#accentCiel)" stroke-width="2" stroke-dasharray="6,8" opacity="0.35" />
+  <circle cx="400" cy="300" r="120" fill="none" stroke="url(#accentCiel)" stroke-width="2" opacity="0.3" />
 
-  <!-- Decorative corners -->
-  <path d="M 20 20 L 50 20 L 50 50" stroke="url(#accentGradient)" stroke-width="2" fill="none" />
-  <path d="M 780 20 L 750 20 L 750 50" stroke="url(#accentGradient)" stroke-width="2" fill="none" />
-  <path d="M 20 580 L 50 580 L 50 550" stroke="url(#accentGradient)" stroke-width="2" fill="none" />
-  <path d="M 780 580 L 750 580 L 750 550" stroke="url(#accentGradient)" stroke-width="2" fill="none" />
+  <!-- Icône : nuage et éclair dans un cadre arrondi -->
+  <g class="flotte" filter="url(#lueur)">
+    <rect x="-70" y="-70" width="140" height="140" rx="34" fill="rgba(10,25,60,0.55)" stroke="url(#accentCiel)" stroke-width="2.5" />
+    <!-- nuage -->
+    <g fill="url(#nuage)" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round">
+      <circle cx="-22" cy="-6" r="19" />
+      <circle cx="6" cy="-20" r="25" />
+      <circle cx="30" cy="-4" r="17" />
+      <rect x="-40" y="-6" width="86" height="21" rx="10" />
+    </g>
+    <!-- recouvre les traits internes du nuage -->
+    <g fill="url(#nuage)">
+      <circle cx="-22" cy="-6" r="17.5" />
+      <circle cx="6" cy="-20" r="23.5" />
+      <circle cx="30" cy="-4" r="15.5" />
+      <rect x="-38" y="-4" width="82" height="17" rx="8" />
+    </g>
+    <!-- éclair -->
+    <polygon class="eclair" points="8,2 -10,30 1,30 -6,54 20,22 8,22 18,2" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5" stroke-linejoin="round" filter="url(#lueurFine)" />
+  </g>
 
-  <!-- Script to update dimensions based on parameters -->
+  <!-- Textes -->
+  <text class="sc" x="400" y="378" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="600">Image indisponible</text>
+  <text class="sc" x="400" y="404" font-size="15" fill="#7aa2e8" text-anchor="middle">Dimensions</text>
+  <text id="dimensions" x="400" y="428" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#bfdbfe" text-anchor="middle" font-weight="500">800 × 600</text>
+
+  <!-- Coins -->
+  <g fill="none" stroke="url(#accentCiel)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 20 50 Q 20 20 50 20" />
+    <path d="M 780 50 Q 780 20 750 20" />
+    <path d="M 20 550 Q 20 580 50 580" />
+    <path d="M 780 550 Q 780 580 750 580" />
+  </g>
+
+  <!-- Met à jour les dimensions à partir des paramètres de l'URL -->
   <script type="text/javascript">
     <![CDATA[
       function getParameterByName(name) {
