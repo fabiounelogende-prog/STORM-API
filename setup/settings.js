@@ -1,10 +1,10 @@
 module.exports = {
-  name: "Ajiro APIs",
+  name: "Célestin Olua ",
   description:
-    "Simple and easy to use",
+    "Simple et facile à utiliser ",
   key: "ajiro2005",
   header: {
-    status: "Online!",
+    status: "En ligne ! ",
     imageSrc: [
       "https://cdnb.artstation.com/p/assets/images/images/066/149/065/original/killer-rabbit-media-chinese-alleyway-export.gif?1692171513",
     ],
@@ -15,8 +15,8 @@ module.exports = {
     },
   },
   icon: "/docs/image/icon.png",
-  operator: "AjiroDesu",
+  operator: "Célestin Olua",
   telegram: "https://t.me/+AQO22J2q6KBlNWM1",
-  messenger: "https://m.me/j/Aba0mwuz9PTv7bP9/",
-  github: "https://github.com/ajirodesu"
+  messenger: "https://www.facebook.com/profile.php?id=61591895887142",
+  github: "https://github.com/fabiounelogende-prog"
 };
