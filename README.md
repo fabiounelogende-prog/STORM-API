@@ -264,6 +264,7 @@ curl "https://shin-apis.onrender.com/example/example?text=Hello"
 * Keep JSON payloads concise and consistent — avoid including timestamps or internal attribution unless explicitly desired.
 * Clearly document required/optional params in `meta.params`.
 * If an endpoint queries slow external services, consider caching and/or rate-limiting.
+* When a public provider fails, the response includes its hostname, an HTTP status or network error code when available, and whether retrying may help.
 
 ---
 
