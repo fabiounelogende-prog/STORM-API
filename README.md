@@ -36,6 +36,10 @@ Chaldea API is a lightweight UI and tiny Node server for documenting and exposin
 * Ready to deploy on Vercel / Render / any Node host.
 * Live demo: [https://shin-apis.onrender.com/](https://shin-apis.onrender.com/)
 
+## Free public endpoints
+
+The `api/free` directory adds 60 endpoints backed by public services that do not require API keys, including REST Countries, Open-Meteo, PokeAPI, Nager.Date, Open Library, Wikipedia, Frankfurter, JokeAPI, and DummyJSON. The complete route and parameter list is available from `/endpoints`. These endpoints depend on their providers' availability and rate limits.
+
 ---
 
 # Quick start

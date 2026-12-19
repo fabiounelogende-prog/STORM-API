@@ -19,7 +19,7 @@ function setCors(res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
 
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   setCors(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET" && req.method !== "POST") {
@@ -69,4 +69,22 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     return res.status(500).json({ status: false, erreur: "Erreur serveur : " + e.message });
   }
+}
+
+handler.meta = {
+  name: "claude",
+  desc: "Pose une question à Claude (nécessite ANTHROPIC_API_KEY).",
+  method: ["get", "post"],
+  category: "ai",
+  params: [
+    {
+      name: "q",
+      desc: "Question à poser à Claude",
+      example: "Bonjour",
+      required: false
+    }
+  ]
 };
+handler.onStart = ({ req, res }) => handler(req, res);
+
+module.exports = handler;
