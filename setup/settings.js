@@ -1,12 +1,11 @@
 module.exports = {
-  name: "Célestin Olua ",
-  description:
-    "Simple et facile à utiliser ",
+  name: "Storm API",
+  description: "Simple et facile à utiliser",
   key: "ajiro2005",
   header: {
-    status: "En ligne ! ",
+    status: "En ligne !",
     imageSrc: [
-      "https://cdnb.artstation.com/p/assets/images/images/066/149/065/original/killer-rabbit-media-chinese-alleyway-export.gif?1692171513",
+      "https://i.imgur.com/vzektfI.gif",
     ],
     imageSize: {
       mobile: "80%",
