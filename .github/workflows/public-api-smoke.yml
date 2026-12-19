@@ -1,0 +1,23 @@
+name: Public API smoke test
+
+on:
+  pull_request:
+    paths:
+      - "api/free/**"
+      - "api/_shared/**"
+      - "scripts/check-public-apis.js"
+      - ".github/workflows/public-api-smoke.yml"
+
+jobs:
+  public-api-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
+      - run: node scripts/check-public-apis.js
